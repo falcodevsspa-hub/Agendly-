@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Agendly — Menos sillones vacíos en tu clínica</title>
+<meta name="description" content="Agendly confirma, recuerda y reagenda las citas de tus pacientes por WhatsApp. Menos no-shows, recepción libre. Para clínicas dentales y médicas en Chile." />
+<meta name="keywords" content="confirmación de citas, agenda clínica, no-show clínica dental, recordatorio de citas WhatsApp, gestión de pacientes Chile, reagendar citas" />
+<meta name="author" content="FALCODEVS SpA" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://agendly.falcodevs.cl/" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://agendly.falcodevs.cl/" />
+<meta property="og:title" content="Agendly — Menos sillones vacíos en tu clínica" />
+<meta property="og:description" content="Confirma, recuerda y reagenda las citas de tus pacientes por WhatsApp. Menos no-shows, recepción libre. Para clínicas dentales y médicas en Chile." />
+<meta property="og:image" content="https://agendly.falcodevs.cl/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="es_CL" />
+<meta property="og:site_name" content="Agendly by FALCODEVS" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Agendly — Menos sillones vacíos en tu clínica" />
+<meta name="twitter:description" content="Confirma, recuerda y reagenda las citas de tus pacientes por WhatsApp. Para clínicas dentales y médicas en Chile." />
+<meta name="twitter:image" content="https://agendly.falcodevs.cl/og-image.png" />
+
+<!-- Geo -->
+<meta name="geo.region" content="CL" />
+<meta name="geo.placename" content="Chile" />
+
+<!-- Datos estructurados -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Agendly",
+  "description": "Servicio que confirma, recuerda y reagenda las citas de pacientes por WhatsApp para clínicas dentales y médicas.",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://agendly.falcodevs.cl/",
+  "inLanguage": "es-CL",
+  "provider": {
+    "@type": "Organization",
+    "name": "FALCODEVS SpA",
+    "url": "https://falcodevs.cl"
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#FFEEAD;
+    --cream-soft:#FFF6CE;
+    --cream-deep:#F4DF8C;
+    --paper:#FFF9DC;
+    --red:#A02334;
+    --red-deep:#7A1A28;
+    --red-soft:#C04458;
+    --orange:#FFAD60;
+    --orange-soft:#FFD4A8;
+    --mint:#96CEB4;
+    --mint-deep:#6FB394;
+    --ink:#2A1A1F;
+    --ink-2:#4A363B;
+    --ink-soft:#7A6469;
+    --line:rgba(42,26,31,.10);
+    --line-2:rgba(42,26,31,.18);
+    --shadow-sm:0 1px 2px rgba(122,26,40,.06), 0 2px 8px rgba(122,26,40,.05);
+    --shadow-md:0 2px 4px rgba(122,26,40,.06), 0 14px 36px -8px rgba(122,26,40,.12);
+    --shadow-lg:0 4px 8px rgba(122,26,40,.06), 0 24px 56px -10px rgba(122,26,40,.18);
+    --r-sm:10px;
+    --r:18px;
+    --r-lg:24px;
+    --r-xl:32px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    font-size:17px;
+    line-height:1.55;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+  a{color:inherit}
+
+  .wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:saturate(140%) blur(10px);
+    background:color-mix(in oklab, var(--cream) 82%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red)}
+  .brand-mark{width:32px;height:32px;display:grid;place-items:center}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .nav-cta{
+    background:var(--red);color:#FFF6CE;
+    font-weight:700;font-size:14px;
+    padding:10px 16px;border-radius:999px;
+    text-decoration:none;
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .nav-cta:hover{background:var(--red-deep);transform:translateY(-1px)}
+
+  /* ---------- HERO ---------- */
+  .hero{padding:48px 0 24px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:36px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:13px;font-weight:600;letter-spacing:.02em;
+    color:var(--red);
+    background:var(--paper);
+    padding:8px 14px;border-radius:999px;
+    border:1px solid var(--line);
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px color-mix(in oklab, var(--mint) 25%, transparent)}
+  h1.hero-title{
+    font-weight:800;
+    font-size:clamp(34px, 6.4vw, 60px);
+    line-height:1.04;
+    letter-spacing:-.025em;
+    color:var(--ink);
+    margin:18px 0 18px;
+    text-wrap:balance;
+  }
+  h1.hero-title .accent{color:var(--red)}
+  .hero-sub{
+    font-size:clamp(17px, 2.2vw, 20px);
+    color:var(--ink-2);
+    max-width:560px;
+    margin:0 0 28px;
+    text-wrap:pretty;
+  }
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 24px;
+    border-radius:14px;
+    font-weight:700;font-size:16px;
+    text-decoration:none;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    line-height:1;
+  }
+  .btn-primary{background:var(--red);color:var(--cream-soft);box-shadow:var(--shadow-md)}
+  .btn-primary:hover{background:var(--red-deep);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .btn-primary svg{transition:transform .2s ease}
+  .btn-primary:hover svg{transform:translateX(3px)}
+  .btn-ghost{background:transparent;color:var(--ink);padding:16px 8px;font-weight:600}
+  .btn-ghost:hover{color:var(--red)}
+
+  .hero-meta{display:flex;align-items:center;gap:18px;margin-top:22px;color:var(--ink-soft);font-size:14px;flex-wrap:wrap}
+  .hero-meta .pill{display:inline-flex;align-items:center;gap:8px}
+  .check{width:18px;height:18px;border-radius:50%;background:var(--mint);display:inline-grid;place-items:center;color:#fff;flex:none}
+  .check svg{width:11px;height:11px}
+
+  /* ----- Hero visual (chat phone) ----- */
+  .hero-visual{position:relative;justify-self:center}
+  .phone{
+    width:min(330px, 84vw);
+    background:#fff;
+    border-radius:36px;
+    padding:14px 12px 16px;
+    box-shadow:var(--shadow-lg), 0 0 0 1px rgba(122,26,40,.06);
+    border:1px solid rgba(122,26,40,.08);
+    position:relative;
+    transform:rotate(-1.2deg);
+  }
+  .phone::before{
+    content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+    width:74px;height:6px;border-radius:6px;background:rgba(0,0,0,.08);
+  }
+  .chat-head{
+    display:flex;align-items:center;gap:10px;
+    padding:18px 8px 12px;border-bottom:1px solid var(--line);
+  }
+  .avatar{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--mint);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;
+  }
+  .chat-head .who{font-weight:700;font-size:14px;color:var(--ink)}
+  .chat-head .status{font-size:11px;color:var(--mint-deep);font-weight:600;display:flex;align-items:center;gap:5px}
+  .chat-head .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--mint-deep)}
+  .chat-body{
+    padding:14px 6px 6px;display:flex;flex-direction:column;gap:8px;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(150,206,180,.10), transparent 40%),
+      radial-gradient(circle at 80% 90%, rgba(255,173,96,.10), transparent 40%);
+  }
+  .bubble{
+    max-width:78%;
+    padding:10px 13px;
+    border-radius:16px;
+    font-size:13.5px;
+    line-height:1.4;
+    box-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  .bubble.in{
+    background:#F4F1E8;color:var(--ink);
+    border-bottom-left-radius:5px;
+    align-self:flex-start;
+  }
+  .bubble.out{
+    background:var(--mint);color:#1F3A2E;font-weight:600;
+    border-bottom-right-radius:5px;
+    align-self:flex-end;
+  }
+  .bubble small{display:block;font-size:10.5px;opacity:.6;margin-top:4px;font-weight:500}
+  .bubble.system{
+    align-self:center;background:transparent;color:var(--ink-soft);
+    font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:6px 12px;
+  }
+  .bubble.date{
+    background:var(--orange-soft);color:#5C3A14;font-weight:700;
+    border-radius:12px;align-self:center;font-size:12.5px;padding:6px 12px;
+  }
+  .typing{display:inline-flex;gap:3px;align-items:center}
+  .typing span{width:5px;height:5px;border-radius:50%;background:var(--ink-soft);animation:blink 1.2s infinite}
+  .typing span:nth-child(2){animation-delay:.2s}
+  .typing span:nth-child(3){animation-delay:.4s}
+  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:.9}}
+
+  /* Decorative robot mark - small, secondary */
+  .robot-mark{
+    position:absolute;
+    width:74px;height:74px;
+    right:-14px;top:-14px;
+    background:var(--cream-deep);
+    border-radius:50%;
+    display:grid;place-items:center;
+    box-shadow:var(--shadow-md);
+    border:1px solid rgba(122,26,40,.10);
+    transform:rotate(6deg);
+  }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{padding:96px 0;position:relative}
+  .section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+  .kicker{
+    display:inline-block;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;
+    color:var(--red);margin-bottom:14px;
+  }
+  h2{
+    font-weight:800;
+    font-size:clamp(28px, 4.4vw, 44px);
+    line-height:1.08;
+    letter-spacing:-.02em;
+    margin:0 0 16px;
+    color:var(--ink);
+    text-wrap:balance;
+  }
+  .lede{font-size:clamp(16px, 2vw, 19px);color:var(--ink-2);max-width:620px;margin:0 auto;text-wrap:pretty}
+
+  /* ---------- 2. PROBLEMA ---------- */
+  .problem{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .problem-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .problem-card{
+    background:var(--cream-soft);
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    padding:32px 26px;
+    box-shadow:var(--shadow-sm);
+    position:relative;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .problem-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .placeholder-stat{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"JetBrains Mono", ui-monospace, monospace;
+    font-size:11.5px;font-weight:600;
+    color:var(--red);
+    background:color-mix(in oklab, var(--red) 8%, var(--cream));
+    border:1px dashed color-mix(in oklab, var(--red) 35%, transparent);
+    padding:6px 10px;border-radius:8px;
+    margin-bottom:18px;
+  }
+  .problem-card h3{
+    font-size:22px;font-weight:700;letter-spacing:-.015em;
+    margin:0 0 10px;color:var(--ink);
+  }
+  .problem-card p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+
+  /* ---------- 3. CÓMO FUNCIONA ---------- */
+  .how{background:var(--cream)}
+  .steps{display:grid;grid-template-columns:1fr;gap:22px;position:relative}
+  .step{
+    background:#FFF6CE;
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    padding:30px 26px;
+    display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;
+    box-shadow:var(--shadow-sm);
+  }
+  .step-num{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--red);color:var(--cream-soft);
+    display:grid;place-items:center;font-weight:800;font-size:20px;
+    flex:none;
+    box-shadow:0 6px 18px -4px rgba(160,35,52,.4);
+  }
+  .step h3{margin:6px 0 6px;font-size:20px;font-weight:700;letter-spacing:-.015em}
+  .step p{margin:0;color:var(--ink-2);font-size:15.5px}
+  .step .outcome{
+    display:inline-flex;align-items:center;gap:8px;margin-top:14px;
+    font-size:13px;font-weight:600;color:var(--mint-deep);
+    background:color-mix(in oklab, var(--mint) 28%, var(--cream));
+    padding:6px 12px;border-radius:999px;
+  }
+
+  /* ---------- 4. QUÉ OBTIENES ---------- */
+  .gets{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .gets-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .get-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--r-lg);
+    padding:30px 26px;
+    box-shadow:var(--shadow-sm);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .get-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+  .icon-tile{
+    width:52px;height:52px;border-radius:14px;
+    display:grid;place-items:center;
+    margin-bottom:18px;
+    background:var(--cream);
+    color:var(--red);
+    border:1px solid var(--line);
+  }
+  .icon-tile.mint{background:color-mix(in oklab, var(--mint) 30%, var(--cream));color:var(--mint-deep)}
+  .icon-tile.orange{background:color-mix(in oklab, var(--orange) 30%, var(--cream));color:#9A5A1E}
+  .icon-tile.red{background:color-mix(in oklab, var(--red) 12%, var(--cream));color:var(--red)}
+  .get-card h3{margin:0 0 6px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+  .get-card p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- 5. ¿QUÉ MÁS? (discreto) ---------- */
+  .more{background:var(--cream)}
+  .more-card{
+    max-width:640px;margin:0 auto;
+    background:transparent;
+    border:1px dashed var(--line-2);
+    border-radius:var(--r-lg);
+    padding:32px 28px;
+    text-align:center;
+  }
+  .more-card h3{margin:0 0 8px;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .more-card p{margin:0 0 22px;color:var(--ink-soft);font-size:15px;text-wrap:pretty}
+  .more-checkbox{
+    display:inline-flex;align-items:center;gap:12px;cursor:pointer;user-select:none;
+    padding:12px 18px;border-radius:12px;
+    background:var(--paper);border:1px solid var(--line);
+    font-weight:600;font-size:15px;color:var(--ink);
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .more-checkbox:hover{border-color:var(--line-2)}
+  .more-checkbox input{appearance:none;width:18px;height:18px;border:1.5px solid var(--ink-soft);border-radius:5px;display:inline-grid;place-items:center;margin:0;transition:all .15s ease}
+  .more-checkbox input:checked{background:var(--red);border-color:var(--red)}
+  .more-checkbox input:checked::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}
+  .more-text{display:none;margin-top:18px}
+  .more-text.show{display:block;animation:fade .25s ease}
+  .more-text textarea{
+    width:100%;min-height:90px;resize:vertical;
+    padding:14px 16px;border-radius:14px;
+    background:#fff;border:1px solid var(--line-2);
+    font-size:15px;color:var(--ink);outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+  .more-text textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px color-mix(in oklab, var(--red) 12%, transparent)}
+  @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+  /* ---------- 6. PRIMEROS ---------- */
+  .first{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .first-inner{
+    max-width:720px;margin:0 auto;text-align:center;
+    padding:24px 0;
+  }
+  .first .badge-row{
+    display:flex;justify-content:center;gap:-12px;margin-bottom:24px;
+  }
+  .av-stack{display:inline-flex}
+  .av-stack .av{
+    width:48px;height:48px;border-radius:50%;
+    background:var(--cream-deep);border:3px solid var(--paper);
+    margin-left:-12px;display:grid;place-items:center;
+    font-weight:700;color:var(--ink-soft);font-size:12px;
+    font-family:"JetBrains Mono",monospace;
+  }
+  .av-stack .av:first-child{margin-left:0}
+  .av-stack .av.red{background:color-mix(in oklab, var(--red) 18%, var(--cream));color:var(--red)}
+  .av-stack .av.mint{background:color-mix(in oklab, var(--mint) 35%, var(--cream));color:var(--mint-deep)}
+  .av-stack .av.orange{background:color-mix(in oklab, var(--orange) 35%, var(--cream));color:#9A5A1E}
+  .first h2{font-size:clamp(26px, 3.6vw, 36px)}
+  .first .lede{margin-top:14px}
+
+  /* ---------- 7. FORMULARIO ---------- */
+  .cta{background:var(--cream)}
+  .form-card{
+    max-width:780px;margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--r-xl);
+    padding:44px 32px;
+    box-shadow:var(--shadow-lg);
+  }
+  .form-card h2{margin:0 0 8px;text-align:center}
+  .form-card .lede{text-align:center;margin:0 auto 32px}
+  .field-grid{display:grid;grid-template-columns:1fr;gap:18px}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-size:13px;font-weight:600;color:var(--ink-2);letter-spacing:.01em}
+  .field label .req{color:var(--red);margin-left:3px}
+  .input, .select{
+    width:100%;
+    padding:14px 16px;
+    background:var(--paper);
+    border:1px solid var(--line-2);
+    border-radius:12px;
+    font-size:15.5px;
+    color:var(--ink);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .input:focus, .select:focus{
+    border-color:var(--red);
+    background:#fff;
+    box-shadow:0 0 0 4px color-mix(in oklab, var(--red) 12%, transparent);
+  }
+  .select{
+    appearance:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.5 6 6.5 11 1.5' stroke='%23A02334' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat:no-repeat;background-position:right 16px center;
+    padding-right:42px;
+  }
+
+  .intent{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .intent .field-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .intent label{
+    display:flex;align-items:flex-start;gap:14px;
+    padding:16px 18px;
+    border:1.5px solid var(--line);
+    border-radius:14px;
+    background:var(--paper);
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease, transform .1s ease;
+  }
+  .intent label:hover{border-color:var(--line-2)}
+  .intent label.selected{border-color:var(--red);background:color-mix(in oklab, var(--red) 5%, #fff)}
+  .intent input[type=radio]{
+    appearance:none;width:20px;height:20px;border-radius:50%;
+    border:2px solid var(--ink-soft);margin:1px 0 0;flex:none;
+    transition:all .15s ease;
+  }
+  .intent input[type=radio]:checked{border-color:var(--red);background:radial-gradient(circle, var(--red) 0 5px, #fff 6px 100%)}
+  .intent .intent-body{flex:1}
+  .intent .intent-title{display:block;font-weight:700;color:var(--ink);font-size:15px;margin-bottom:2px}
+  .intent .intent-desc{font-size:13.5px;color:var(--ink-soft)}
+
+  .submit-row{display:flex;flex-direction:column;align-items:center;gap:14px;margin-top:28px}
+  .btn-submit{
+    width:100%;max-width:360px;justify-content:center;
+    background:var(--red);color:var(--cream-soft);
+    padding:18px 24px;font-size:17px;
+    border-radius:14px;font-weight:700;
+    box-shadow:var(--shadow-md);
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .btn-submit:hover{background:var(--red-deep);transform:translateY(-1px);box-shadow:var(--shadow-lg)}
+  .privacy{font-size:13px;color:var(--ink-soft);text-align:center}
+  .privacy svg{vertical-align:-2px;margin-right:4px}
+
+  /* ---------- 7b. THANK YOU ---------- */
+  .thanks{
+    display:none;
+    max-width:680px;margin:0 auto;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--r-xl);
+    padding:44px 32px;
+    box-shadow:var(--shadow-lg);
+    text-align:center;
+  }
+  .thanks.show{display:block;animation:fade .35s ease}
+  .thanks .seal{
+    width:72px;height:72px;border-radius:50%;
+    background:var(--mint);color:#fff;
+    display:grid;place-items:center;margin:0 auto 20px;
+    box-shadow:0 8px 24px -6px color-mix(in oklab, var(--mint) 60%, transparent);
+  }
+  .thanks h2{font-size:clamp(26px, 3.6vw, 36px)}
+  .thanks p.lede{margin-bottom:32px}
+  .optional-block{
+    text-align:left;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:24px;
+    margin-top:8px;
+  }
+  .optional-tag{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--ink-soft);
+    background:var(--cream-deep);padding:4px 10px;border-radius:6px;margin-bottom:10px;
+  }
+  .optional-block h4{margin:0 0 6px;font-size:17px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+  .optional-block .hint{font-size:13.5px;color:var(--ink-soft);margin:0 0 18px}
+  .pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pay-grid label{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 14px;border-radius:12px;
+    border:1.5px solid var(--line);background:#fff;
+    cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .pay-grid label:hover{border-color:var(--line-2)}
+  .pay-grid label.selected{border-color:var(--red);background:color-mix(in oklab, var(--red) 5%, #fff)}
+  .pay-grid input[type=radio]{
+    appearance:none;width:16px;height:16px;border-radius:50%;
+    border:2px solid var(--ink-soft);flex:none;
+    transition:all .15s ease;
+  }
+  .pay-grid input[type=radio]:checked{border-color:var(--red);background:radial-gradient(circle, var(--red) 0 4px, #fff 5px 100%)}
+  .pay-thanks{display:none;color:var(--mint-deep);font-weight:600;font-size:14px;margin-top:14px;text-align:center}
+  .pay-thanks.show{display:block;animation:fade .25s ease}
+
+  /* ---------- PRE-FOOTER CTA STRIP ---------- */
+  .prefoot{
+    background:var(--red);
+    color:var(--cream-soft);
+    padding:40px 0;
+  }
+  .prefoot-inner{
+    display:grid;grid-template-columns:1fr;gap:22px;align-items:center;
+  }
+  .prefoot h3{
+    margin:0;font-size:clamp(22px, 3.2vw, 28px);
+    font-weight:800;letter-spacing:-.015em;line-height:1.15;
+    text-wrap:balance;
+    color:var(--cream-soft);
+  }
+  .prefoot p{margin:6px 0 0;color:color-mix(in oklab, var(--cream-soft) 75%, var(--red));font-size:15px;text-wrap:pretty}
+  .prefoot-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .btn-wa{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--mint);color:#1F3A2E;
+    padding:14px 20px;border-radius:12px;
+    font-weight:700;font-size:15px;text-decoration:none;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-wa:hover{background:var(--mint-deep);color:#fff;transform:translateY(-1px)}
+  .btn-out{
+    display:inline-flex;align-items:center;gap:10px;
+    background:transparent;color:var(--cream-soft);
+    padding:14px 20px;border-radius:12px;
+    border:1.5px solid color-mix(in oklab, var(--cream-soft) 40%, var(--red));
+    font-weight:700;font-size:15px;text-decoration:none;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-out:hover{background:color-mix(in oklab, var(--cream-soft) 12%, transparent);border-color:var(--cream-soft)}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--paper);
+    border-top:1px solid var(--line);
+    padding:64px 0 28px;
+    color:var(--ink-soft);
+  }
+  .foot-grid{
+    display:grid;grid-template-columns:1fr;gap:40px;align-items:start;
+  }
+  .foot-brand-col{display:flex;flex-direction:column;gap:18px;max-width:340px}
+  .foot-logo{display:flex;align-items:center;gap:14px}
+  .foot-logo .mark{
+    width:48px;height:48px;border-radius:14px;
+    background:var(--cream);border:1px solid var(--line);
+    display:grid;place-items:center;
+    flex:none;
+  }
+  .foot-logo .wordmark{display:flex;flex-direction:column;gap:2px}
+  .foot-logo .name{font-weight:800;color:var(--red);font-size:22px;letter-spacing:-.02em;line-height:1}
+  .foot-logo .sub{font-size:12px;color:var(--ink-soft);font-weight:500;letter-spacing:.02em}
+  .foot-desc{font-size:14px;color:var(--ink-2);line-height:1.55;margin:0;text-wrap:pretty}
+  .foot-domain-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"JetBrains Mono",ui-monospace,monospace;
+    font-size:13px;color:var(--ink);
+    background:var(--cream);border:1px solid var(--line);
+    padding:8px 12px;border-radius:10px;
+    width:fit-content;
+  }
+  .foot-domain-pill::before{
+    content:"";width:6px;height:6px;border-radius:50%;background:var(--mint);
+    box-shadow:0 0 0 3px color-mix(in oklab, var(--mint) 25%, transparent);
+  }
+
+  .foot-col h5{
+    margin:0 0 16px;font-size:11.5px;
+    font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-soft);
+  }
+  .foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+  .foot-col a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:14.5px;transition:color .15s ease}
+  .foot-col a:hover{color:var(--red)}
+  .foot-col .contact-line{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2)}
+  .foot-col .contact-line svg{flex:none;color:var(--red)}
+
+  .foot-bottom{
+    margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-soft);
+  }
+  .foot-bottom .made{display:inline-flex;align-items:center;gap:6px}
+  .foot-bottom .flag{
+    display:inline-block;width:14px;height:10px;border-radius:1.5px;overflow:hidden;
+    background:linear-gradient(to bottom, #fff 50%, #D62718 50%);
+    position:relative;vertical-align:-1px;
+  }
+  .foot-bottom .flag::before{
+    content:"";position:absolute;left:0;top:0;width:38%;height:50%;
+    background:#0039A6;
+  }
+  .foot-bottom .flag::after{
+    content:"★";position:absolute;left:13%;top:-3px;font-size:7.5px;color:#fff;line-height:1;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (min-width:760px){
+    .problem-grid{grid-template-columns:repeat(3,1fr)}
+    .gets-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(3,1fr)}
+    .step{grid-template-columns:1fr;gap:14px}
+    .field-grid.two{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:760px){
+    .prefoot-inner{grid-template-columns:1.4fr auto;gap:36px}
+    .foot-grid{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px}
+  }
+  @media (min-width:980px){
+    section{padding:120px 0}
+    .hero{padding:64px 0 40px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;gap:60px}
+    .gets-grid{grid-template-columns:repeat(4,1fr)}
+    .form-card{padding:56px 56px}
+  }
+
+  /* ---------- A11Y ---------- */
+  :focus-visible{outline:2.5px solid var(--red);outline-offset:3px;border-radius:6px}
+  .input:focus-visible, .select:focus-visible, textarea:focus-visible{outline:none}
+
+  ::selection{background:color-mix(in oklab, var(--red) 25%, var(--cream));color:var(--ink)}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Agendly">
+      <span class="brand-mark" aria-hidden="true">
+        <!-- abstract mark inspired by the logo: calendar + node graph -->
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4.5" y="7" width="23" height="20" rx="3"/>
+          <path d="M4.5 12.5h23"/>
+          <path d="M10 4.5v5M22 4.5v5"/>
+          <circle cx="11" cy="18" r="1.3" fill="#96CEB4" stroke="#96CEB4"/>
+          <circle cx="20" cy="18" r="1.3" fill="#FFAD60" stroke="#FFAD60"/>
+          <circle cx="16" cy="22.5" r="1.3" fill="#A02334"/>
+          <path d="M11 18l5 4.5L20 18" stroke-width="1.4"/>
+        </svg>
+      </span>
+      <span class="brand-name">Agendly</span>
+    </a>
+    <a href="#registro" class="nav-cta">Reservar mi lugar</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">¡Para centros estéticos, médicos, dentales y más!</span>
+      <h1 class="hero-title">
+        Cada paciente que <span class="accent">no llega</span> es dinero que ya gastaste en traerlo.
+      </h1>
+      <p class="hero-sub">
+        Agendly confirma, recuerda y reagenda a tus pacientes por WhatsApp, sin contratar a nadie más.
+      </p>
+      <div class="cta-row">
+        <a href="#registro" class="btn btn-primary">
+          Quiero verlo funcionando
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#como-funciona" class="btn btn-ghost">Ver cómo funciona →</a>
+      </div>
+      <div class="hero-meta">
+        <span class="pill"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span> Sin instalar nada</span>
+        <span class="pill"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span> Funciona con tu agenda actual</span>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="phone">
+        <div class="chat-head">
+          <div class="avatar">CA</div>
+          <div>
+            <div class="who">Clínica Aurora</div>
+            <div class="status">En línea · responde al instante</div>
+          </div>
+        </div>
+        <div class="chat-body">
+          <div class="bubble date">Martes 19 de mayo · 10:30</div>
+          <div class="bubble in">
+            Hola María, te recordamos tu cita con la Dra. Soto mañana <strong>miércoles a las 10:30</strong>. ¿Podrás asistir?
+            <small>10:30</small>
+          </div>
+          <div class="bubble out">
+            ✓ Confirmar asistencia
+            <small>10:32 · leído</small>
+          </div>
+          <div class="bubble in">
+            ¡Listo! Quedamos en agenda. Te esperamos mañana 👋
+            <small>10:32</small>
+          </div>
+          <div class="bubble system">— Cita confirmada automáticamente —</div>
+        </div>
+      </div>
+      <!-- Small discrete robot mark (calendar+robot reference from logo) -->
+      <div class="robot-mark" aria-hidden="true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+          <rect x="8" y="11" width="24" height="20" rx="3.5" stroke="#A02334" stroke-width="2"/>
+          <path d="M8 17.5h24" stroke="#A02334" stroke-width="2"/>
+          <circle cx="15" cy="23" r="1.6" fill="#96CEB4"/>
+          <circle cx="25" cy="23" r="1.6" fill="#FFAD60"/>
+          <path d="M15 23l5 3 5-3" stroke="#A02334" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 7v4M26 7v4" stroke="#A02334" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. EL PROBLEMA EN NÚMEROS ============ -->
+<section class="problem" id="problema">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">El problema real</span>
+      <h2>El sillón vacío te cuesta más de lo que parece.</h2>
+      <p class="lede">No es la cita perdida. Es la hora del profesional, la pauta que pagaste y el paciente que ya no vuelve a llamar.</p>
+    </div>
+    <div class="problem-grid">
+
+      <article class="problem-card">
+        <span class="placeholder-stat">[dato: % de no-show en clínicas pequeñas]</span>
+        <h3>Pacientes que no se presentan.</h3>
+        <p>Bloquean un sillón que pudo atender a alguien más. Y la mayoría no avisa, simplemente no llega.</p>
+      </article>
+
+      <article class="problem-card">
+        <span class="placeholder-stat">[dato: horas/semana confirmando]</span>
+        <h3>Tu recepción gastando el día en WhatsApp.</h3>
+        <p>Confirmar cita por cita, una a una, cuando podrían estar atendiendo al paciente que está al frente.</p>
+      </article>
+
+      <article class="problem-card">
+        <span class="placeholder-stat">[dato: % de citas que nunca se reagendan]</span>
+        <h3>Citas perdidas que nunca vuelven.</h3>
+        <p>Cuando el paciente cancela, casi nadie alcanza a llamarlo de vuelta. Es ingreso que se pierde sin que lo notes.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. CÓMO FUNCIONA ============ -->
+<section class="how" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Cómo funciona</span>
+      <h2>Tres pasos. Sin cambiar cómo trabajas hoy.</h2>
+      <p class="lede">Agendly se acopla a tu rutina actual. Tú sigues agendando como siempre — el resto se encarga solo.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <div class="step-num">1</div>
+        <div>
+          <h3>El paciente agenda como siempre.</h3>
+          <p>Por teléfono, en recepción o por donde reservan hoy. No cambia nada para ellos ni para ti.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">2</div>
+        <div>
+          <h3>Agendly escribe por WhatsApp.</h3>
+          <p>Confirma la cita el día antes y manda un recordatorio puntual. Con el nombre y la hora correctos, siempre.</p>
+        </div>
+      </article>
+
+      <article class="step">
+        <div class="step-num">3</div>
+        <div>
+          <h3>Si no puede, le ofrece otra hora.</h3>
+          <p>El paciente elige un nuevo horario al instante. Tu agenda queda llena y nadie tuvo que llamar.</p>
+          <span class="outcome">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+            Agenda llena, recepción libre.
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. QUÉ OBTIENES ============ -->
+<section class="gets" id="que-obtienes">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Qué obtienes</span>
+      <h2>El día a día de tu clínica, ordenado.</h2>
+      <p class="lede">No más planilla de pendientes ni recepcionistas haciendo de cobradores. Tu equipo vuelve a su trabajo.</p>
+    </div>
+
+    <div class="gets-grid">
+      <article class="get-card">
+        <div class="icon-tile red" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15" rx="2.5"/>
+            <path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/>
+            <path d="M8 13h3M8 16h6"/>
+          </svg>
+        </div>
+        <h3>Más control de tu agenda.</h3>
+        <p>Sabes con qué llegas a la semana antes de que empiece.</p>
+      </article>
+
+      <article class="get-card">
+        <div class="icon-tile mint" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8.5"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+        </div>
+        <h3>Horas de recepción recuperadas.</h3>
+        <p>Cada semana, sin que tengas que pedirlo.</p>
+      </article>
+
+      <article class="get-card">
+        <div class="icon-tile orange" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20V8l8-3.5L20 8v12"/>
+            <path d="M9 20v-6h6v6"/>
+          </svg>
+        </div>
+        <h3>Menos sillones vacíos.</h3>
+        <p>Cada hora que se libera, se ofrece a alguien más.</p>
+      </article>
+
+      <article class="get-card">
+        <div class="icon-tile mint" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-3.5-7.1"/>
+            <path d="M21 4v5h-5"/>
+          </svg>
+        </div>
+        <h3>Citas reagendadas solas.</h3>
+        <p>Sin llamadas, sin perseguir al paciente por teléfono.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. QUÉ MÁS TE QUITA TIEMPO ============ -->
+<section class="more" id="otra-necesidad">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:28px">
+      <span class="kicker">Cuéntanos</span>
+      <h2 style="font-size:clamp(24px,3.2vw,30px)">¿Qué más te quita tiempo en la clínica?</h2>
+      <p class="lede">Si hay otra parte de tu día a día que te gustaría resolver, nos sirve saberlo. Solo si quieres.</p>
+    </div>
+
+    <div class="more-card">
+      <label class="more-checkbox" for="hasIdea">
+        <input type="checkbox" id="hasIdea" />
+        <span>¿Tienes algo en mente?</span>
+      </label>
+      <div class="more-text" id="moreText">
+        <textarea placeholder="agente de gestión de facturas" aria-label="Cuéntanos tu idea"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. PRIMEROS ============ -->
+<section class="first" id="primeros">
+  <div class="wrap first-inner">
+    <div class="badge-row">
+      <div class="av-stack" aria-hidden="true">
+        <span class="av red">CA</span>
+        <span class="av mint">DR</span>
+        <span class="av orange">SM</span>
+        <span class="av">JP</span>
+        <span class="av red">+</span>
+      </div>
+    </div>
+    <span class="kicker">Únete a los primeros</span>
+    <h2>Sé de las primeras clínicas en probar Agendly.</h2>
+    <p class="lede">Estamos abriendo cupos para un grupo reducido de clínicas en Chile. Si entras ahora, decides cómo evoluciona la herramienta junto con nosotros.</p>
+  </div>
+</section>
+
+<!-- ============ 7. CTA FORMULARIO ============ -->
+<section class="cta" id="registro">
+  <div class="wrap">
+
+    <!-- FORM -->
+    <form class="form-card" id="agendlyForm" novalidate>
+      <h2>Reserva tu lugar.</h2>
+      <p class="lede">Te contactamos por WhatsApp para coordinar el siguiente paso.</p>
+
+      <div class="field-grid two">
+        <div class="field">
+          <label for="f-name">Nombre <span class="req">*</span></label>
+          <input class="input" type="text" id="f-name" name="name" autocomplete="name" required placeholder="Ej. Camila Riquelme" />
+        </div>
+        <div class="field">
+          <label for="f-clinic">Nombre de la clínica <span class="req">*</span></label>
+          <input class="input" type="text" id="f-clinic" name="clinic" required placeholder="Ej. Clínica Aurora" />
+        </div>
+      </div>
+
+      <div class="field-grid two" style="margin-top:18px">
+        <div class="field">
+          <label for="f-whatsapp">WhatsApp <span class="req">*</span></label>
+          <input class="input" type="tel" id="f-whatsapp" name="whatsapp" autocomplete="tel" required placeholder="+56 9 ____ ____" />
+        </div>
+        <div class="field">
+          <label for="f-type">Tipo de negocio <span class="req">*</span></label>
+          <select class="select" id="f-type" name="type" required>
+            <option value="" disabled selected>Selecciona…</option>
+            <optgroup label="Salud">
+              <option value="dental">Clínica dental</option>
+              <option value="medica">Clínica médica</option>
+              <option value="kinesiologia">Kinesiología / fisioterapia</option>
+              <option value="psicologia">Psicología / psiquiatría</option>
+              <option value="nutricion">Nutrición</option>
+              <option value="podologia">Podología</option>
+              <option value="oftalmologia">Óptica / oftalmología</option>
+              <option value="veterinaria">Veterinaria</option>
+            </optgroup>
+            <optgroup label="Belleza y estética">
+              <option value="estetica">Centro estético</option>
+              <option value="peluqueria">Peluquería</option>
+              <option value="salon-belleza">Salón de belleza</option>
+              <option value="barberia">Barbería</option>
+              <option value="manicure">Centro de uñas / manicure</option>
+              <option value="depilacion">Centro de depilación</option>
+              <option value="spa">Spa / masajes</option>
+              <option value="tatuajes">Estudio de tatuajes</option>
+            </optgroup>
+            <option value="otra">Otra</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-grid" style="margin-top:18px">
+        <div class="field">
+          <label for="f-size">Tamaño aproximado <span class="req">*</span></label>
+          <select class="select" id="f-size" name="size" required>
+            <option value="" disabled selected>Selecciona…</option>
+            <option value="1">Soy el único profesional</option>
+            <option value="2-3">2 a 3 profesionales</option>
+            <option value="4-6">4 a 6 profesionales</option>
+            <option value="7-10">7 a 10 profesionales</option>
+            <option value="10+">Más de 10</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="intent" style="margin-top:28px" role="radiogroup" aria-labelledby="intent-title">
+        <div class="field-title" id="intent-title">¿Qué te gustaría hacer? <span class="req" style="color:var(--red)">*</span></div>
+
+        <label data-intent="demo">
+          <input type="radio" name="intent" value="demo" required />
+          <span class="intent-body">
+            <span class="intent-title">Quiero verlo funcionando</span>
+            <span class="intent-desc">Una demo guiada, 15 minutos por WhatsApp o videollamada.</span>
+          </span>
+        </label>
+
+        <label data-intent="piloto">
+          <input type="radio" name="intent" value="piloto" />
+          <span class="intent-body">
+            <span class="intent-title">Quiero probarlo en mi clínica</span>
+            <span class="intent-desc">Piloto gratuito: lo dejamos andando con tus pacientes reales.</span>
+          </span>
+        </label>
+
+        <label data-intent="aviso">
+          <input type="radio" name="intent" value="aviso" />
+          <span class="intent-body">
+            <span class="intent-title">Avísenme cuando esté listo</span>
+            <span class="intent-desc">Te escribimos cuando esté disponible. Sin compromiso.</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="submit-row">
+        <button class="btn-submit" type="submit">
+          Reservar mi lugar
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="privacy">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          Sin spam. Solo novedades de Agendly.
+        </p>
+      </div>
+    </form>
+
+    <!-- THANK YOU -->
+    <div class="thanks" id="thanks">
+      <div class="seal" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
+      </div>
+      <h2>Reservado. <span style="color:var(--red)">Te escribimos en breve.</span></h2>
+      <p class="lede" id="thanksLede">Recibimos tu información. Te contactaremos por WhatsApp para coordinar el siguiente paso.</p>
+
+      <div class="optional-block">
+        <span class="optional-tag">Última cosa · opcional</span>
+        <h4>¿Cómo preferirías pagar Agendly si te convence?</h4>
+        <p class="hint">Nos ayuda a entender qué formato tiene más sentido. No te compromete a nada.</p>
+
+        <div class="pay-grid" role="radiogroup" aria-label="Preferencia de pago">
+          <label><input type="radio" name="pay" value="mensual" /> Mensual</label>
+          <label><input type="radio" name="pay" value="anual" /> Anual con descuento</label>
+          <label><input type="radio" name="pay" value="uso" /> Pago por uso</label>
+          <label><input type="radio" name="pay" value="no-se" /> Aún no lo sé</label>
+        </div>
+
+        <p class="pay-thanks" id="payThanks">Gracias por contarnos.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<!-- ============ PRE-FOOTER CTA ============ -->
+<section class="prefoot" aria-label="Hablemos">
+  <div class="wrap prefoot-inner">
+    <div>
+      <h3>¿Prefieres preguntar antes de reservar?</h3>
+      <p>Escríbenos por WhatsApp. Te responde una persona, no un bot.</p>
+    </div>
+    <div class="prefoot-actions">
+      <a href="https://wa.me/56927444800" class="btn-wa" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.15 1.6 5.95L2 22l4.25-1.11a9.93 9.93 0 0 0 5.79 1.84h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.11.81.83-3.04-.2-.31a8.23 8.23 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.23 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.8-.23-.08-.39-.13-.56.13-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.55-.42l-.47-.01a.9.9 0 0 0-.65.31c-.22.25-.85.83-.85 2.03 0 1.2.87 2.36 1 2.52.12.16 1.72 2.63 4.17 3.69.58.25 1.04.4 1.4.51.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.22-.16-.47-.28Z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <a href="/cdn-cgi/l/email-protection#80e3efeef4e1e3f4efc0e6e1ece3efe4e5f6f3aee3ec" class="btn-out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span class="__cf_email__" data-cfemail="d8bbb7b6acb9bbacb798beb9b4bbb7bcbdaeabf6bbb4">[email&#160;protected]</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+
+      <div class="foot-brand-col">
+        <div class="foot-logo">
+          <span class="mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#A02334" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4.5" y="7" width="23" height="20" rx="3"/>
+              <path d="M4.5 12.5h23"/>
+              <path d="M10 4.5v5M22 4.5v5"/>
+              <circle cx="11" cy="18" r="1.3" fill="#96CEB4" stroke="#96CEB4"/>
+              <circle cx="20" cy="18" r="1.3" fill="#FFAD60" stroke="#FFAD60"/>
+              <circle cx="16" cy="22.5" r="1.3" fill="#A02334"/>
+              <path d="M11 18l5 4.5L20 18" stroke-width="1.4"/>
+            </svg>
+          </span>
+          <div class="wordmark">
+            <div class="name">Agendly</div>
+            <div class="sub">por FALCODEVS SpA</div>
+          </div>
+        </div>
+        <p class="foot-desc">Confirmamos, recordamos y reagendamos las citas de tus pacientes por WhatsApp. Para clínicas en Chile.</p>
+        <a href="https://agendly.falcodevs.cl" class="foot-domain-pill" target="_blank" rel="noopener">agendly.falcodevs.cl</a>
+      </div>
+
+      <div class="foot-col">
+        <h5>Producto</h5>
+        <ul>
+          <li><a href="#problema">El problema</a></li>
+          <li><a href="#como-funciona">Cómo funciona</a></li>
+          <li><a href="#que-obtienes">Qué obtienes</a></li>
+          <li><a href="#registro">Reservar mi lugar</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="foot-col">
+        <h5>Hablemos</h5>
+        <ul>
+          <li>
+            <span class="contact-line">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.15 1.6 5.95L2 22l4.25-1.11a9.93 9.93 0 0 0 5.79 1.84h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.85 9.85 0 0 0 12.04 2Z"/></svg>
+              <a href="https://wa.me/56927444800" target="_blank" rel="noopener">+56 9 2744 4800</a>
+            </span>
+          </li>
+          <li>
+            <span class="contact-line">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <a href="/cdn-cgi/l/email-protection#a2c1cdccd6c3c1d6cde2c4c3cec1cdc6c7d4d18cc1ce"><span class="__cf_email__" data-cfemail="10737f7e647173647f5076717c737f747566633e737c">[email&#160;protected]</span></a>
+            </span>
+          </li>
+          <li>
+            <span class="contact-line">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              Santiago de Chile
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="foot-bottom">
+      <span>© 2026 FALCODEVS SpA. Todos los derechos reservados.</span>
+      <span class="made">Hecho con cuidado en <span class="flag" aria-hidden="true"></span> Chile.</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // --- Section 5: toggle textarea
+  const hasIdea = document.getElementById('hasIdea');
+  const moreText = document.getElementById('moreText');
+  hasIdea.addEventListener('change', () => {
+    moreText.classList.toggle('show', hasIdea.checked);
+    if(hasIdea.checked) setTimeout(() => moreText.querySelector('textarea').focus(), 150);
+  });
+
+  // --- Intent radio styling
+  document.querySelectorAll('.intent label').forEach(lbl => {
+    const radio = lbl.querySelector('input');
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.intent label').forEach(l => l.classList.remove('selected'));
+      if(radio.checked) lbl.classList.add('selected');
+    });
+  });
+
+  // --- Pay radio styling + thanks
+  document.querySelectorAll('.pay-grid label').forEach(lbl => {
+    const radio = lbl.querySelector('input');
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.pay-grid label').forEach(l => l.classList.remove('selected'));
+      if(radio.checked){
+        lbl.classList.add('selected');
+        document.getElementById('payThanks').classList.add('show');
+      }
+    });
+  });
+
+  // --- Form submit -> show thanks state
+  const form = document.getElementById('agendlyForm');
+  const thanks = document.getElementById('thanks');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // very light validation: required fields
+    const required = form.querySelectorAll('[required]');
+    let ok = true;
+    required.forEach(el => {
+      if(!el.value){ ok = false; el.style.borderColor = 'var(--red)'; }
+      else el.style.borderColor = '';
+    });
+    if(!ok){
+      // shake submit
+      const btn = form.querySelector('.btn-submit');
+      btn.animate(
+        [{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],
+        {duration:300}
+      );
+      return;
+    }
+    // optional: personalize thanks
+    const name = form.querySelector('#f-name').value.trim().split(' ')[0];
+    if(name){
+      document.querySelector('#thanks h2').innerHTML = `Gracias, ${name}. <span style="color:var(--red)">Te escribimos en breve.</span>`;
+    }
+    // hide form, show thanks
+    form.style.display = 'none';
+    thanks.classList.add('show');
+    // scroll to thanks
+    setTimeout(() => {
+      const top = thanks.getBoundingClientRect().top + window.scrollY - 80;
+      window.scrollTo({top, behavior:'smooth'});
+    }, 50);
+  });
+</script>
+
+</body>
+</html>
